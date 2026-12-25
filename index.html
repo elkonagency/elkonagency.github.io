@@ -168,23 +168,222 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .h2 .lt { font-weight: 300; }
 
 /* Servicios */
-.svc-list { display: flex; flex-direction: column; min-width: 0; }
-.svc { position: relative; padding-block: 30px; border-top: 1px solid var(--on-dark-line); min-width: 0; }
-.svc:last-child { border-bottom: 1px solid var(--on-dark-line); }
-.svc h3 { margin-bottom: 8px; font: 600 clamp(20px, 2.2vw, 26px)/1.25 var(--font-display); }
-.svc p { max-width: 46ch; color: var(--on-dark-muted); }
-.clip {
-  position: absolute;
-  left: 0;
-  top: -1px;
-  width: 72px;
+.h2.big { font: 300 clamp(27px, 3.7vw, 46px)/1.16 var(--font-display); max-width: 21em; }
+.mark {
+  font-weight: 700;
+  color: var(--white);
+  padding: 0.02em 0.2em 0.07em;
+  border-radius: 6px;
+  background-image: linear-gradient(var(--navy-lite), var(--navy-lite));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.js .mark { background-size: 0% 100%; transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s; }
+.js .in .mark { background-size: 100% 100%; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  font: 500 14px/1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--on-dark-muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 40px;
   height: 2px;
   background: var(--navy-lite);
   transform-origin: left center;
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
 }
-.js .clip { transform: scaleX(0); }
-.js .in .clip { transform: scaleX(1); }
+.js .eyebrow::before { transform: scaleX(0); }
+.js .eyebrow.in::before { transform: none; }
+
+/* Roadmap de 4 pasos */
+.roadmap {
+  --gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: clamp(44px, 5.5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.step { --d: var(--sd, 0ms); position: relative; min-width: 0; }
+.roadmap .step:nth-child(1) { --sd: 0ms; --k: 0; }
+.roadmap .step:nth-child(2) { --sd: 1100ms; --k: 1; }
+.roadmap .step:nth-child(3) { --sd: 2200ms; --k: 2; }
+.roadmap .step:nth-child(4) { --sd: 3300ms; --k: 3; }
+.step-top { display: flex; align-items: center; width: calc(100% + var(--gap)); }
+.step:last-child .step-top { width: auto; }
+
+.num {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: 600 16px/1 var(--font-display);
+  color: var(--white);
+  background: var(--navy-lite);
+  border: 1px solid var(--navy-lite);
+}
+.js .num {
+  transform: scale(0.6);
+  background: var(--ink);
+  border-color: rgba(255, 255, 255, 0.28);
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) var(--sd), background 0.6s ease calc(var(--sd) + 0.2s), border-color 0.6s ease calc(var(--sd) + 0.2s);
+}
+.js .step.in .num { transform: none; background: var(--navy-lite); border-color: var(--navy-lite); }
+.num::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.js .step.in .num::after { animation: ping 10s ease-out infinite; animation-delay: calc(4.5s + var(--k) * 2.5s); }
+@keyframes ping {
+  0% { opacity: 0; transform: scale(0.85); }
+  3% { opacity: 0.9; }
+  14% { opacity: 0; transform: scale(1.45); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+.seg { position: relative; flex: 1; height: 2px; margin-inline: 14px; border-radius: 2px; background: var(--on-dark-line); overflow: hidden; }
+.seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--navy-lite), rgba(255, 255, 255, 0.85));
+  transform-origin: left center;
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--sd) + 0.3s);
+}
+.js .seg::after { transform: scaleX(0); }
+.js .step.in .seg::after { transform: none; }
+
+.ico { width: 44px; height: 44px; margin-top: 26px; color: rgba(255, 255, 255, 0.82); }
+.ico svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.step-text { margin-top: 18px; max-width: 30ch; font: 400 16px/1.55 var(--font-body); color: rgba(255, 255, 255, 0.76); }
+.step-text strong { font-weight: 600; letter-spacing: 0.02em; color: var(--white); }
+
+/* Iconos: movimiento discreto */
+.i-lens, .i-heart, .i-bubble, .i-min, .i-hr, .i-bar { transform-box: fill-box; }
+.js .step.in .i-lens { animation: lens 5s ease-in-out 1s infinite; }
+@keyframes lens { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-9px, -9px); } }
+.js .step.in .i-heart { animation: heart 3.6s ease-in-out 1.2s infinite; opacity: 0; }
+@keyframes heart {
+  0% { opacity: 0; transform: translateY(7px) scale(0.7); }
+  25% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-7px) scale(1); }
+}
+.js .step.in .i-bubble { animation: bubble 3.6s ease-in-out 2s infinite; }
+@keyframes bubble { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.i-min, .i-hr { transform-box: view-box; transform-origin: 22px 22px; }
+.js .step.in .i-min { animation: spin 6s linear infinite; }
+.js .step.in .i-hr { animation: spin 48s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.js .i-bar { transform-origin: bottom center; transform: scaleY(0); }
+.js .step.in .i-bar { animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--sd) + 0.5s + var(--i) * 0.12s); }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.js .i-trend { stroke-dasharray: 40; stroke-dashoffset: 40; }
+.js .step.in .i-trend { animation: draw 1s ease both; animation-delay: calc(var(--sd) + 0.9s); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.js .i-tip { opacity: 0; }
+.js .step.in .i-tip { animation: tipin 0.4s ease both; animation-delay: calc(var(--sd) + 1.8s); }
+@keyframes tipin { to { opacity: 1; } }
+
+@media (max-width: 859px) {
+  .roadmap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .roadmap .step:nth-child(n) { --sd: 0ms; }
+  .step { padding: 0 0 38px 68px; }
+  .step:last-child { padding-bottom: 0; }
+  .step-top { position: absolute; left: 0; top: 0; bottom: 0; width: 44px; flex-direction: column; }
+  .step:last-child .step-top { width: 44px; }
+  .seg { flex: 1; width: 2px; height: auto; margin: 8px 0; }
+  .seg::after { background: linear-gradient(180deg, var(--navy-lite), rgba(255, 255, 255, 0.85)); transform-origin: center top; }
+  .js .seg::after { transform: scaleY(0); }
+  .js .step.in .seg::after { transform: none; }
+  .ico { margin-top: 0; }
+  .step-text { max-width: 44ch; }
+}
+
+/* Nos encargamos de todo */
+.all {
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(48px, 6vw, 80px);
+  border-top: 1px solid var(--on-dark-line);
+}
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(28px, 3.5vw, 44px); }
+@media (max-width: 719px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.pane { display: flex; min-width: 0; }
+.pane-box {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(26px, 3.2vw, 44px);
+  border: 1px solid var(--on-dark-line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.5s ease, background 0.5s ease, box-shadow 0.5s ease;
+}
+.pane-box:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 26px 50px -30px rgba(39, 66, 126, 0.9);
+}
+.pane h3 { font: 600 clamp(22px, 2.6vw, 30px)/1.2 var(--font-display); }
+.dots { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+.dots li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 8px;
+  font: 500 clamp(16px, 1.6vw, 18px)/1.4 var(--font-display);
+  color: rgba(255, 255, 255, 0.9);
+}
+.dots li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background: var(--navy-lite);
+  box-shadow: 0 0 0 4px rgba(39, 66, 126, 0.28);
+  transition: transform 0.4s ease;
+}
+.pane-box:hover .dots li::before { transform: scale(1.3); }
+.js .dots li { opacity: 0; transform: translateX(-12px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .in .dots li { opacity: 1; transform: none; }
+.js .in .dots li:nth-child(1) { transition-delay: 0.45s; }
+.js .in .dots li:nth-child(2) { transition-delay: 0.6s; }
+.js .in .dots li:nth-child(3) { transition-delay: 0.75s; }
+.js .in .dots li:nth-child(4) { transition-delay: 0.9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .mark { background-size: 100% 100%; transition: none; }
+  .js .eyebrow::before { transform: none; transition: none; }
+  .js .num { transform: none; transition: none; background: var(--navy-lite); border-color: var(--navy-lite); }
+  .js .step.in .num::after { animation: none; }
+  .js .seg::after { transform: none; transition: none; }
+  .js .ico *, .js .step.in .ico * { animation: none !important; }
+  .js .i-bar { transform: none; }
+  .js .i-trend { stroke-dashoffset: 0; }
+  .js .i-tip, .js .i-heart { opacity: 1; }
+  .js .dots li { opacity: 1; transform: none; transition: none; }
+  .pane-box, .pane-box:hover { transition: none; transform: none; }
+}
 
 /* Muestras */
 .video-wrap { min-width: 0; }
@@ -335,24 +534,89 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
   </section>
 
   <section class="band dark" id="servicios">
-    <div class="inner split">
-      <h2 class="h2 reveal">Servicios</h2>
-      <div class="svc-list">
-        <article class="svc reveal">
-          <span class="clip" aria-hidden="true"></span>
-          <h3>Edición de vídeos</h3>
-          <p>Para demos, tutoriales, presentaciones de producto, etc.</p>
-        </article>
-        <article class="svc reveal" style="--d: 100ms">
-          <span class="clip" aria-hidden="true"></span>
-          <h3>Avatares y animaciones con IA</h3>
-          <p>Creación de avatares corporativos realistas y animaciones con IA.</p>
-        </article>
-        <article class="svc reveal" style="--d: 200ms">
-          <span class="clip" aria-hidden="true"></span>
-          <h3>Reutilización de contenido</h3>
-          <p>Webinars, entrevistas y más, convertidos en clips cortos para LinkedIn y otras redes sociales.</p>
-        </article>
+    <div class="inner">
+      <h2 class="h2 big reveal">Hacemos que el <span class="mark">contenido</span> de tu empresa realmente cumpla su objetivo</h2>
+      <p class="eyebrow reveal" style="--d: 120ms">Nuestro proceso de 4 pasos</p>
+      <ol class="roadmap">
+        <li class="step reveal">
+          <div class="step-top"><span class="num" aria-hidden="true">1</span><span class="seg" aria-hidden="true"></span></div>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="22" height="28" rx="3" opacity="0.55"/>
+              <path d="M11 14h12M11 20h8M11 26h10" opacity="0.55"/>
+              <g class="i-lens"><circle cx="28" cy="27" r="7.5"/><path d="M33.5 32.5L39 38"/></g>
+            </svg>
+          </div>
+          <p class="step-text">Analizamos bien tus medios y formas de comunicación para entender bien tu proceso y necesidades.</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-top"><span class="num" aria-hidden="true">2</span><span class="seg" aria-hidden="true"></span></div>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="12" y="5" width="20" height="34" rx="4.5"/>
+              <path d="M19.5 17.5v9l7.5-4.5z" fill="currentColor"/>
+              <path class="i-heart" d="M38 21.5s-4.6-2.7-4.6-5.7a2.6 2.6 0 0 1 4.6-1.7 2.6 2.6 0 0 1 4.6 1.7c0 3-4.6 5.7-4.6 5.7z"/>
+              <path class="i-bubble" d="M3 24h5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7l-2.5 2.5V32H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/>
+            </svg>
+          </div>
+          <p class="step-text">Te armamos una oferta <strong>PERSONALIZADA</strong> y <strong>AJUSTADA</strong> a tu forma de trabajo</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-top"><span class="num" aria-hidden="true">3</span><span class="seg" aria-hidden="true"></span></div>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="22" cy="22" r="15.5"/>
+              <path d="M22 9.5v2M22 32.5v2M9.5 22h2M32.5 22h2" opacity="0.55"/>
+              <g class="i-min"><path d="M22 22V13.5"/></g>
+              <g class="i-hr"><path d="M22 22l5 3"/></g>
+              <circle cx="22" cy="22" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <p class="step-text">Ejecutamos el plan al pie de la letra</p>
+        </li>
+        <li class="step reveal">
+          <div class="step-top"><span class="num" aria-hidden="true">4</span></div>
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 38h34" opacity="0.55"/>
+              <rect class="i-bar" style="--i: 0" x="8" y="27" width="6" height="11" rx="1.2"/>
+              <rect class="i-bar" style="--i: 1" x="17" y="22" width="6" height="16" rx="1.2"/>
+              <rect class="i-bar" style="--i: 2" x="26" y="17" width="6" height="21" rx="1.2"/>
+              <path class="i-trend" d="M7 20l9-6 7 3 13-10"/>
+              <path class="i-tip" d="M30.5 7H36v5.5"/>
+            </svg>
+          </div>
+          <p class="step-text">Medimos resultados, te lo comunicamos, corregimos y mejoramos</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="inner">
+      <div class="all">
+        <h2 class="h2 reveal">Nos encargamos de todo</h2>
+        <div class="duo">
+          <article class="pane reveal">
+            <div class="pane-box">
+              <h3>Desde la <span class="mark">idea</span></h3>
+              <ul class="dots">
+                <li>Análisis real de oportunidades</li>
+                <li>Estrategia de contenido</li>
+                <li>Generación de guiones</li>
+              </ul>
+            </div>
+          </article>
+          <article class="pane reveal" style="--d: 120ms">
+            <div class="pane-box">
+              <h3>Hasta la <span class="mark">Ejecución</span></h3>
+              <ul class="dots">
+                <li>Edición de vídeo</li>
+                <li>Generación de Avatares IA</li>
+                <li>Generación y diseño de post</li>
+                <li>Publicación de contenido automatizada</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -361,7 +625,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
     <div class="inner split">
       <h2 class="h2 reveal"><span class="lt">¿Para quién es</span> este servicio?</h2>
       <div>
-        <p class="lede reveal">Para toda <strong>empresa B2B o de software</strong> que requiera publicación de contenido de calidad y en cantidad, ya sea para marketing, presentaciones, demos, etc.</p>
+        <p class="lede reveal">Para toda <strong>empresa B2B o de software</strong> que necesite una mejor forma de comunicar sus soluciones, para ser más visible y conseguir más leads y clientes a través del contenido</p>
         <ul class="verts">
           <li class="reveal">SaaS de ERP y CRM</li>
           <li class="reveal" style="--d: 80ms">SaaS de Fintech</li>
